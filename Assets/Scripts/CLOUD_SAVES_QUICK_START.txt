@@ -1,0 +1,160 @@
+# Облачные сохранения для Яндекс Игр - Быстрая инструкция
+
+## ✅ Что сохраняется
+
+Система сохраняет **только 3 типа данных** в облако Яндекс через YG2.Storage API:
+
+1. **Монеты (playerCoins)** - деньги игрока
+2. **Машины (unlockedCars)** - разблокированные автомобили
+3. **Лучший результат (bestEscapeTime)** - лучшее время побега
+
+---
+
+## 🏗️ Где это реализовано
+
+Все сохранения реализованы в **одном месте** - в структуре **SavesYG** (файл SavesYG.cs):
+
+```csharp
+public partial class SavesYG
+{
+    public int playerCoins = 0;           // Монеты игрока
+    public string unlockedCars = "";      // Разблокированные машины
+    public float bestEscapeTime = 0f;     // Лучший результат времени
+}
+```
+
+---
+
+## 📝 Как это работает
+
+### 1. **Загрузка при старте (Start)**
+
+```csharp
+// UIManager.Start() вызывает LoadGameData()
+UIManager.Instance.LoadGameData();
+
+// Это загружает данные из YG2.saves в ShopManager и EscapeTimerTMP
+```
+
+### 2. **Сохранение при проигрыше**
+
+```csharp
+// UIManager.ShowLoseScreen() вызывает ShopManager.SaveCoins()
+ShopManager.Instance.SaveCoins();
+
+// Это вызывает SavePlayerData() → SaveGameData()
+// SaveGameData() сохраняет всё в облако
+```
+
+---
+
+## 🔧 Ключевые методы
+
+### UIManager (управление сохранением)
+
+```csharp
+// Сохранить данные в облако
+UIManager.Instance.SaveGameData();
+
+// Загрузить данные из облака
+UIManager.Instance.LoadGameData();
+```
+
+### ShopManager (работа с монетами и машинами)
+
+```csharp
+// Получить строку разблокированных машин
+string cars = ShopManager.Instance.GetUnlockedCarsString();
+
+// Загрузить монеты из облака
+ShopManager.Instance.SetCoinsFromCloud(coins);
+
+// Загрузить машины из облака
+ShopManager.Instance.SetUnlockedCarsFromCloud(carsList);
+
+// Сохранить (вызывает SaveGameData через SaveCoins)
+ShopManager.Instance.SaveCoins();
+```
+
+### EscapeTimerTMP (лучший результат)
+
+```csharp
+// Получить лучшее время
+float time = escapeTimer.GetBestTime();
+
+// Загрузить лучшее время из облака
+escapeTimer.SetBestTimeFromCloud(time);
+
+// Сохранить новое лучшее время
+// Автоматически при StopTimer() если время лучше
+```
+
+---
+
+## 🌐 Интеграция с YG2 SDK
+
+### Что происходит в фоне:
+
+```csharp
+// Сохранение:
+YG2.saves.playerCoins = 1000;          // Установить значение
+YG2.saves.unlockedCars = "Car1,Car2";  
+YG2.saves.bestEscapeTime = 125.5f;
+YG2.SaveProgress();                     // Отправить в облако
+
+// Загрузка (автоматически при старте):
+int coins = YG2.saves.playerCoins;      // Получить значение
+```
+
+---
+
+## ⚙️ Требования к SDK
+
+В проекте должен быть установлен **Plugin Your Games 2.0** с модулем **Storage**:
+
+1. Импортировать модуль **Storage** (основной)
+2. Импортировать модуль **Authorization** (зависимость)
+3. В консоли Яндекс Игр включить **Save Cloud** для этого приложения
+
+---
+
+## 🔄 Поток данных
+
+```
+Игра запускается
+    ↓
+UIManager.Start() → LoadGameData()
+    ↓
+YG2.saves (облако) → ShopManager, EscapeTimerTMP
+    ↓
+Игрок играет
+    ↓
+Игрок проигрывает → ShowLoseScreen()
+    ↓
+ShopManager.SaveCoins() → SaveGameData()
+    ↓
+YG2.SaveProgress() → облако Яндекса
+```
+
+---
+
+## ✨ Преимущества
+
+- ✅ **Простота** - сохраняет только необходимые данные
+- ✅ **Безопасность** - хранится в облаке Яндекса
+- ✅ **Синхронизация** - работает на разных браузерах/устройствах
+- ✅ **Надежность** - не теряется при переустановке
+- ✅ **Единое место** - всё в UIManager, SavesYG и методах других скриптов
+
+---
+
+## 🧹 Файлы
+
+- `Assets/Scripts/SavesYG.cs` - Структура данных облачного сохранения
+- `Assets/Scripts/UImanager.cs` - Методы SaveGameData() и LoadGameData()
+- `Assets/Scripts/ShopManager.cs` - Интеграция с облаком для монет и машин
+- `Assets/Scripts/EscapeTimerWithBestScore.cs` - Сохранение лучшего результата
+
+---
+
+**Готово к использованию! 🚀**

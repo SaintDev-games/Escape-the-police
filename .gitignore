@@ -1,0 +1,27 @@
+# ГИГАНТЫ (Твои PSD из ошибки)
+*.psd
+*.PSD
+Assets/Other/ModernCartoonCar488/TEXTURES/
+
+# МУСОР UNITY (Из твоей ошибки в Library и Profiler)
+/[Ll]ibrary/
+/[Тt]emp/
+Temp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Pp]rofilerCaptures/
+
+# ПРОЧЕЕ
+# Visual Studio мусор
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.blob

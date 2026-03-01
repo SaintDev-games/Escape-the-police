@@ -1,0 +1,20 @@
+{
+    "stringKeys": [],
+    "stringValues": [],
+    "floatKeys": [],
+    "floatValues": [],
+    "intKeys": [],
+    "intValues": [],
+    "intExample": 5,
+    "strExample": "Hello!",
+    "boolExample": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "idSave": 87,
+    "totalCoins": 2146,
+    "unlockedCarsJson": "{\"carNames\":[\"BlueGTR\",\"Prometheus\",\"BlueMatiz\",\"OrangeCar\",\"BlueBugatti\"]}",
+    "bestEscapeTime": 0.0
+}
